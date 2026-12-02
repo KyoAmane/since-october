@@ -19,6 +19,7 @@
     />
     <link rel="stylesheet" href="entrance.css" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="briar.css" />
     <script src="content.js" defer></script>
     <script src="script.js" defer></script>
   </head>
@@ -73,6 +74,7 @@
     <div class="ambient" aria-hidden="true"></div>
     <section id="gate" aria-labelledby="gate-title">
       <div class="gate-frame" aria-hidden="true"></div>
+      <div class="gate-briars" aria-hidden="true"></div>
       <div class="dedication">
         <div class="keepsake" aria-hidden="true">
           <img
@@ -270,6 +272,10 @@
               stroke="url(#gold)"
               stroke-width="2"
             />
+            <g fill="none" stroke="#f7dfbb" stroke-width="1.25">
+              <ellipse cx="100" cy="94" rx="21.5" ry="26" stroke-dasharray="1 3"/>
+              <path d="M92 49q-7-5-4-10t9 2l3 10 3-10q3-7 8-4t-1 11M99 50q-8 2-13 9m15-9q10 2 14 10"/>
+            </g>
             <use
               href="#rose"
               x="85"
@@ -447,6 +453,7 @@
         </section>
         <section id="letter" hidden aria-labelledby="letter-heading">
           <article class="stationery">
+            <div class="paper-petals" aria-hidden="true"></div>
             <img
               class="corner corner-top"
               src="assets/illustrations/rose-spray.svg"

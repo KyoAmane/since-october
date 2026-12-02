@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 210">
+  <defs>
+    <g id="leaf" stroke="#696c52" stroke-width=".85" stroke-linejoin="round">
+      <path fill="#acb097" d="M0 0Q4-9 10-12l-1 3 5-4 1 2 7-3 8-1-4 5-1 3-4 2-1 3-5 1-1 2Q7 3 0 0Z"/>
+      <path fill="none" d="M0 0Q10-4 27-13M7-3l3-7m2 5 7-1m-1-3 2-4"/>
+    </g>
+    <g id="petal" stroke="#975f65" stroke-width=".85">
+      <path fill="#d5a8a5" d="M0 1C-7-1-17-10-15-17c2-6 8-6 12-4 3-5 9-6 13-2C17-17 12-6 0 1Z"/>
+      <path fill="none" opacity=".65" d="M-1-2Q-9-9-11-16M1-3Q4-12 5-19M-2-7l-2-8"/>
+    </g>
+    <g id="bloom">
+      <use href="#petal"/><use href="#petal" transform="rotate(74)"/><use href="#petal" transform="rotate(147)"/><use href="#petal" transform="rotate(217)"/><use href="#petal" transform="rotate(291)"/>
+      <g fill="#c79e67" stroke="#836b4c" stroke-width=".7"><circle r="5.7"/><circle cx="-3" cy="-3" r="1.6"/><circle cx="2" cy="-4" r="1.4"/><circle cx="4" cy="1" r="1.6"/><circle cx="0" cy="3" r="1.6"/><circle cx="-3" cy="1" r="1.2"/></g>
+    </g>
+  </defs>
+  <g fill="none" stroke="#74785b" stroke-linecap="round">
+    <path stroke-width="2" d="M15 201Q36 158 79 132T143 68Q153 41 195 18"/>
+    <path d="M35 167Q40 142 32 121M53 151Q67 156 95 148M77 134Q85 106 72 87M96 119Q119 113 134 118M117 97Q114 74 105 65M139 74Q161 79 184 60M153 50Q162 30 156 17M172 33Q187 34 208 24"/>
+  </g>
+  <use href="#leaf" transform="translate(32 124) rotate(-68)"/><use href="#leaf" transform="translate(44 158) rotate(-94) scale(.74)"/><use href="#leaf" transform="translate(61 151) rotate(36)"/>
+  <use href="#leaf" transform="translate(91 149) rotate(9)"/><use href="#leaf" transform="translate(80 110) rotate(-110)"/><use href="#leaf" transform="translate(112 114) rotate(38)"/><use href="#leaf" transform="translate(111 81) rotate(-111)"/>
+  <use href="#leaf" transform="translate(147 74) rotate(30)"/><use href="#leaf" transform="translate(158 30) rotate(-79) scale(.7)"/><use href="#leaf" transform="translate(188 31) scale(.76)"/>
+  <use href="#bloom" transform="translate(81 117) rotate(14) scale(.89)"/><use href="#bloom" transform="translate(177 63) rotate(-28) scale(.71)"/>
+  <g fill="#b58085" stroke="#85666a"><path d="M193 20c-3-10 3-17 11-16 2 8-2 15-11 16Z"/><path fill="#909678" d="m191 22 1-11 2 5 8-3Z"/></g>
+</svg>

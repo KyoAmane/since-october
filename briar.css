@@ -1,0 +1,115 @@
+/* Wild briar stationery, Edition 001. */
+:root {
+  --briar: url("assets/illustrations/wild-briar.svg");
+  --gilt: #ae8965;
+  --hairline: #b494722f;
+}
+#gate {
+  background: radial-gradient(ellipse at 50% 42%, transparent 34%, #bf93732e);
+}
+.gate-frame { border-color: #af8e70; outline-style: dotted; }
+.gate-briars { position: fixed; inset: clamp(13px, 2.4vw, 35px); pointer-events: none; z-index: -1; overflow: hidden; }
+.gate-briars::before, .gate-briars::after {
+  content: ""; position: absolute; width: clamp(110px, 23vw, 365px); aspect-ratio: 230/210;
+  background: var(--briar) center/contain no-repeat; opacity: .66;
+}
+.gate-briars::before { left: -2%; top: -2%; transform: rotate(88deg); }
+.gate-briars::after { bottom: -2%; right: -2%; transform: rotate(-94deg); }
+.dedication {
+  width: min(92%, 640px);
+  overflow: clip;
+  padding: clamp(18px, 3vh, 34px) clamp(14px, 4vw, 50px) 12px;
+  background: var(--grain), #fcf7ed;
+  border: 1px solid #c3a782;
+  border-radius: 48% 48% 5px 5px / 19% 19% 5px 5px;
+  box-shadow: 0 2px 0 #efe3d3, 0 3px 0 #c2a889, 0 13px 38px #6f44211c;
+}
+.dedication::before {
+  content: ""; position: absolute; inset: 7px; border-radius: inherit;
+  border: 1px solid #d5bea0; outline: 1px dotted #cdb496; outline-offset: -5px; pointer-events: none;
+}
+.keepsake::before {
+  content: ""; position: absolute; width: 54%; height: 85%; left: 23%; bottom: 3%;
+  border-radius: 50%; border: 1px dotted #b59070; outline: 1px solid #d6bea4; outline-offset: 4px;
+  background: var(--grain), #eddfcf;
+}
+#gate-title { font-size: clamp(43px, 6.2vw, 77px); }
+#gate-instruction { max-width: 22em; }
+#date-key { box-shadow: inset 0 2px 4px #72503d15; border-color: #aa8c78; }
+#unlock, #open-letter { border: 3px double #d7aba2; box-shadow: 0 3px 0 #64343d, 0 5px 9px #67403121; }
+#date-key[aria-invalid="true"] { box-shadow: inset 3px 0 #94586b; }
+.unsealing .dedication::before { animation: gilt-lift 1.1s ease both; }
+@keyframes gilt-lift { 65% { opacity: .6; } to { opacity: 0; transform: scale(1.035); } }
+.masthead { justify-content: center; border-bottom: 3px double #c9b198; }
+.brand { font-variant: normal; font-style: italic; letter-spacing: -.035em; }
+.brand::before, .brand::after { content: ""; width: clamp(18px,4vw,56px); border-top: 1px solid #b49877; }
+#music { background: var(--grain), #fff9ef; border: 3px double #b69780; border-radius: 5px 16px 16px 5px; }
+.still-life::before {
+  content: ""; position: absolute; width: 78%; height: 65%; top: 14%; left: 12%;
+  background: var(--grain), #ecdfce; border: 1px solid #cbb495; outline: 1px dotted #beaa8d;
+  outline-offset: -7px; transform: rotate(4deg); box-shadow: 1px 4px 10px #63482d1c; pointer-events: none;
+}
+.still-life { position: relative; }
+.envelope-front::after { content: ""; position: absolute; inset: auto 1% 1% auto; width: 30%; height: 51%; background: var(--briar) right bottom/contain no-repeat; opacity: .38; }
+.seal-imprint { outline: 1px dotted #e5aea0; outline-offset: 2px; }
+.opening-now .still-life::before { animation: mount-settles 2.8s ease both; }
+@keyframes mount-settles { to { transform: rotate(2deg) translateY(4px); } }
+.stationery { isolation: isolate; box-shadow: 0 3px 0 #f4eadd, 0 4px 0 #cdb59b, 0 12px 28px #76593e20; }
+.stationery::before { border-inline: 3px double #d4bea4; }
+#letter-heading:focus { outline: none; }
+.letter-body { line-height: 1.77; }
+#paragraphs > p { margin: 0 0 1.25em; }
+#paragraphs > p:first-child { color: var(--burgundy); font: 600 clamp(18px,2.1vw,23px)/1.45 var(--serif); }
+.briar-divider {
+  position: relative; margin: 2em auto; height: 58px; width: min(85%,260px);
+  display: grid; place-items: center;
+  background: linear-gradient(to right, transparent, #bba07e 28%, transparent 48%, transparent 52%, #bba07e 72%, transparent) center/100% 1px no-repeat;
+}
+.briar-divider::before, .briar-divider::after {
+  content: ""; position: absolute; width: 66px; height: 55px;
+  background: var(--briar) center/contain no-repeat; pointer-events: none;
+}
+.briar-divider::before { left: 20%; transform: rotate(50deg); }
+.briar-divider::after { right: 20%; transform: rotate(-50deg) scaleX(-1); }
+.briar-divider .vine { width: 45px; height: 20px; margin: 14px 0 0; }
+.briar-divider:nth-of-type(even)::after { background-image: url("assets/illustrations/rose-spray.svg#sealed"); transform: rotate(68deg); }
+.briar-divider:has(.in-view)::before, .briar-divider:has(.in-view)::after { animation: pressed-unfold 1.2s ease both; }
+@keyframes pressed-unfold { from { opacity: .22; scale: .82 .7; } }
+.closing { position: relative; padding-top: 30px; border-top: 3px double #d7bea4; }
+.bouquet { position: relative; isolation: isolate; }
+.bouquet::before, .bouquet::after {
+  content: ""; position: absolute; z-index: -1; bottom: 7%; height: 66%; width: 45%;
+  background: var(--briar) center/contain no-repeat; opacity: .85;
+}
+.bouquet::before { right: 45%; transform: rotate(-64deg); }
+.bouquet::after { left: 47%; transform: rotate(14deg); }
+.bouquet.in-view::before, .bouquet.in-view::after { animation: pressed-unfold 2.4s ease both; }
+.paper-petals { overflow: hidden; opacity: .17; pointer-events: none; }
+.reading #letter { animation-fill-mode: backwards; }
+.reading .letter-body, .reading .closing, .reading .letter-head { position: relative; }
+@media (max-width: 600px) {
+  .dedication { width: 100%; padding-inline: 16px; }
+  .gate-briars::before, .gate-briars::after { width: 105px; }
+  .dedication .keepsake { width: 97%; }
+  .letter-body { line-height: 1.76; }
+  .briar-divider { margin: 1.7em auto; }
+}
+@media (max-height: 540px) { .dedication { margin-block: auto; border-radius: 10px; } }
+@media (min-width: 760px) {
+  .letter-body::before, .letter-body::after {
+    content: ""; position: absolute; inset-block: 1.5em;
+    width: 48px; pointer-events: none; opacity: .31;
+    background: var(--briar) center top/48px 265px repeat-y;
+  }
+  .letter-body::before { right: calc(100% + 12px); }
+  .letter-body::after { left: calc(100% + 12px); transform: scaleX(-1); background-position-y: 130px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper-petals { display: none; }
+}
+/* Keep this sheet of moving watermarks inside the paper as the reader scrolls. */
+.stationery { overflow: clip; }
+.paper-petals {
+  position: sticky; top: 0; height: 100vh; height: 100lvh;
+  margin-bottom: -100vh; margin-bottom: -100lvh;
+}

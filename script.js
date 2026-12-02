@@ -101,8 +101,15 @@
     (content.photos || [])
       .filter((photo) => photo.src && photo.afterParagraph === index + 1)
       .forEach((photo) => paragraphs.append(makePhoto(photo)));
-    if (index === 1 && content.paragraphs.length > 2)
-      paragraphs.append(makeVine());
+    // Space ornaments across the letter, reserving the final paragraphs for the signature.
+    const interval = Math.max(5, Math.ceil(content.paragraphs.length / 6));
+    if ((index + 1) % interval === 0 && index + 3 < content.paragraphs.length) {
+      const ornament = document.createElement("div");
+      ornament.className = "briar-divider";
+      ornament.setAttribute("aria-hidden", "true");
+      ornament.append(makeVine());
+      paragraphs.append(ornament);
+    }
   });
 
   function reveal(node) {
@@ -157,7 +164,9 @@
 
   function populateAmbient() {
     const layer = select(".ambient");
+    const paperPetals = select(".paper-petals");
     layer.replaceChildren();
+    paperPetals.replaceChildren();
     if (motion.matches) return;
     const settings = content.decoration || {};
     const colors = ["#cb9a94", "#d8a5ac", "#b88784", "#ddb99e"];
@@ -192,6 +201,11 @@
           node.style.setProperty("--" + key, value),
         );
         layer.append(node);
+        if (kind === "petal" && i < 5) {
+          const watermark = node.cloneNode(false);
+          watermark.style.setProperty("--left", (i + 0.5) * 20 + "%");
+          paperPetals.append(watermark);
+        }
       }
     });
   }
@@ -479,6 +493,7 @@
   function showLetter() {
     if (stage !== "opening") return;
     stage = "reading";
+    document.body.classList.add("reading");
     opening.hidden = true;
     document.body.classList.remove("opening-now");
     letter.hidden = false;
