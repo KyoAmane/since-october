@@ -54,7 +54,7 @@
 .seal-imprint { outline: 1px dotted #e5aea0; outline-offset: 2px; }
 .opening-now .still-life::before { animation: mount-settles 2.8s ease both; }
 @keyframes mount-settles { to { transform: rotate(2deg) translateY(4px); } }
-.stationery { isolation: isolate; box-shadow: 0 3px 0 #f4eadd, 0 4px 0 #cdb59b, 0 12px 28px #76593e20; }
+.stationery { isolation: isolate; box-shadow: 0 3px 0 #f4eadd, 0 4px 0 #cdb59b; }
 .stationery::before { border-inline: 3px double #d4bea4; }
 #letter-heading:focus { outline: none; }
 .letter-body { line-height: 1.77; }
@@ -72,7 +72,7 @@
 .briar-divider::before { left: 20%; transform: rotate(50deg); }
 .briar-divider::after { right: 20%; transform: rotate(-50deg) scaleX(-1); }
 .briar-divider .vine { width: 45px; height: 20px; margin: 14px 0 0; }
-.briar-divider:nth-of-type(even)::after { background-image: url("assets/illustrations/rose-spray.svg#sealed"); transform: rotate(68deg); }
+.briar-divider:nth-of-type(even)::after { transform: rotate(-18deg) scaleX(-1); width: 51px; opacity: .72; }
 .briar-divider:has(.in-view)::before, .briar-divider:has(.in-view)::after { animation: pressed-unfold 1.2s ease both; }
 @keyframes pressed-unfold { from { opacity: .22; scale: .82 .7; } }
 .closing { position: relative; padding-top: 30px; border-top: 3px double #d7bea4; }
