@@ -283,12 +283,17 @@ body #music {
 .illuminated {
   display: inline-block;
   vertical-align: -0.14em;
-  background: url("assets/illustrations/illuminated-m.webp") center/contain
-    no-repeat;
-  color: transparent;
+  color: var(--day-ink);
+  text-shadow: 0 1px 1px #fff4e6;
   width: 1.16em;
   height: 1.38em;
   font-family: Georgia, serif;
+}
+.illuminated.has-art {
+  background: url("assets/illustrations/illuminated-m.webp") center/contain
+    no-repeat;
+  color: transparent;
+  text-shadow: none;
 }
 .letter-body {
   margin-top: 22px;
@@ -573,7 +578,6 @@ body.reading {
   }
 }
 /* Mobile letter margins keep the long manuscript visually framed. */
-.illuminated { color: var(--day-ink); text-shadow: 0 1px 1px #fff4e6; }
 @media (max-width: 760px) {
   .stationery {
     position: relative;

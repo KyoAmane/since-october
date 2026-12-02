@@ -31,6 +31,9 @@
     initial.className = "illuminated";
     initial.textContent = "M";
     heading.replaceChildren(initial, document.createTextNode(heading.textContent.slice(1)));
+    const initialArtwork = new Image();
+    initialArtwork.onload = () => initial.classList.add("has-art");
+    initialArtwork.src = "assets/illustrations/illuminated-m.webp";
   }
   select("#headline-top").textContent = content.openingHeadline[0];
   select("#headline-script").textContent = content.openingHeadline[1] || "";
