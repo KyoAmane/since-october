@@ -1,0 +1,574 @@
+/* Rose in Daylight: printed objects on warm laid paper. */
+:root {
+  --day-paper: url("assets/illustrations/laid-paper.webp");
+  --day-ink: #702e41;
+}
+body {
+  background: var(--day-paper), #faf0df;
+  color: #462d28;
+}
+#gate {
+  background: transparent;
+  padding: 0 16px;
+}
+.gate-frame {
+  inset: 16px;
+  border-color: #bb987058;
+  outline: none;
+}
+.gate-briars {
+  inset: 0;
+}
+.gate-briars::before,
+.gate-briars::after {
+  background-image: url("assets/illustrations/cut-rose.webp");
+  height: clamp(230px, 42vh, 455px);
+  width: clamp(136px, 25vw, 300px);
+  opacity: 0.84;
+  transform: rotate(142deg);
+  left: -4%;
+  top: -9%;
+}
+.gate-briars::after {
+  top: auto;
+  left: auto;
+  right: -4%;
+  bottom: -9%;
+  transform: rotate(-28deg);
+}
+.dedication {
+  overflow: visible;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  width: min(100%, 740px);
+  padding: 0 10px;
+}
+.dedication::before,
+.keepsake::before,
+.still-life::before {
+  content: none;
+}
+.keepsake,
+.dedication .keepsake {
+  width: min(100%, 480px);
+  height: auto;
+  aspect-ratio: 420/220;
+  overflow: visible;
+}
+.keepsake img {
+  position: absolute;
+  pointer-events: none;
+}
+.woven-ribbon {
+  width: 115%;
+  height: 112%;
+  inset: -6% auto auto -8%;
+  animation: ribbon-air 9.1s ease-in-out infinite;
+  transform-origin: 72% 31%;
+}
+.locket-chain {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.keepsake .locket {
+  width: 26%;
+  height: auto;
+  left: 37.65%;
+  top: 51%;
+  bottom: auto;
+  transform-origin: 67% 5%;
+  filter: drop-shadow(1px 3px 2px #75472d42);
+  animation: ink-breeze 7.4s ease-in-out infinite;
+}
+@keyframes ribbon-air {
+  50% {
+    transform: rotate(-1.3deg) skewX(0.8deg);
+  }
+}
+@keyframes ink-breeze {
+  0%,
+  100% {
+    rotate: -1deg;
+  }
+  50% {
+    rotate: 1.5deg;
+  }
+}
+#gate-title {
+  margin: 20px auto 0;
+  color: var(--day-ink);
+  font-size: clamp(51px, 6.1vw, 84px);
+}
+#gate-instruction {
+  font-style: italic;
+  margin: 12px auto 16px;
+}
+#date-key,
+#unlock,
+#open-letter {
+  border-radius: 19px;
+}
+#date-key {
+  background: #fff9edbc;
+  border: 3px double #bc9264;
+}
+#unlock,
+#open-letter {
+  background: var(--grain), #783344;
+  color: #ffecd1;
+  border-color: #d9b777;
+}
+.unsealing .keepsake .locket {
+  animation: locket-lift 1.38s ease both;
+}
+.unsealing .woven-ribbon {
+  animation: ribbon-release 1.5s ease both;
+}
+@keyframes locket-lift {
+  40% {
+    rotate: -4deg;
+    scale: 1.035;
+  }
+  to {
+    translate: 2% -16%;
+    opacity: 0;
+    rotate: 7deg;
+  }
+}
+@keyframes ribbon-release {
+  to {
+    transform: rotate(-6deg) translate(-4%, -4%);
+    opacity: 0.25;
+  }
+}
+.masthead {
+  min-height: 58px;
+  padding-block: 8px;
+  border: 0;
+}
+.has-track #gift {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+.brand {
+  font-size: 25px;
+}
+body #music {
+  z-index: 12;
+  background: var(--day-paper), var(--ivory);
+  border: 3px double #ba9774;
+}
+#opening {
+  max-width: 1200px;
+  margin: auto;
+  gap: 1.4vw;
+}
+#opening-heading {
+  color: var(--day-ink);
+}
+.artboard {
+  width: min(100%, 590px);
+  aspect-ratio: 1.27;
+}
+.rose-paper {
+  position: absolute;
+  inset: 9% 8% 10%;
+  background: linear-gradient(#bd786d85, #c58d8370), var(--day-paper);
+  transform: rotate(7deg);
+  clip-path: polygon(
+    1% 0,
+    24% 1%,
+    38% 0,
+    68% 2%,
+    99% 0,
+    100% 31%,
+    99% 55%,
+    100% 96%,
+    80% 99%,
+    62% 98%,
+    32% 100%,
+    0 97%,
+    1% 74%,
+    0 48%
+  );
+}
+.envelope {
+  top: 18%;
+  left: 6%;
+  width: 88%;
+  aspect-ratio: 1.51;
+}
+.envelope-back,
+.envelope-front,
+.bottom-fold,
+.insert {
+  background: var(--day-paper), #f9ead3;
+}
+.envelope-front::after {
+  content: none;
+}
+.flap:after {
+  background: var(--day-paper);
+  opacity: 0.73;
+}
+.flap::before {
+  content: "";
+  position: absolute;
+  right: 14%;
+  top: 7%;
+  width: 14%;
+  height: 25%;
+  background: var(--briar) center/contain no-repeat;
+  opacity: 0.34;
+  z-index: 1;
+}
+.envelope .seal {
+  background: url("assets/illustrations/rose-seal.webp") center/contain
+    no-repeat;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+.seal::before,
+.seal-imprint,
+.seal-note {
+  display: none;
+}
+.specimen {
+  position: absolute;
+  z-index: 7;
+  pointer-events: none;
+  left: 1%;
+  bottom: 2%;
+  width: 29%;
+  transform-origin: 95% 97%;
+  animation: ink-breeze 8.6s ease-in-out infinite;
+}
+.opening-now .specimen {
+  animation: rose-release 2.8s ease both;
+}
+@keyframes rose-release {
+  45% {
+    rotate: -6deg;
+    translate: -2% 4%;
+  }
+  to {
+    rotate: -8deg;
+    translate: -3% 5%;
+    opacity: 0.7;
+  }
+}
+#letter {
+  padding-top: 26px;
+}
+.stationery {
+  background: var(--day-paper), var(--ivory);
+  border-color: #c6aa85;
+  padding-block: clamp(44px, 6vw, 78px);
+}
+.letter-head,
+.letter-head .dateline,
+.letter-head .ink-divider {
+  text-align: left;
+  justify-content: flex-start;
+}
+#letter-heading {
+  color: var(--day-ink);
+  font-size: clamp(42px, 5.7vw, 78px);
+  line-height: 1.23;
+  letter-spacing: -0.025em;
+}
+.illuminated {
+  display: inline-block;
+  vertical-align: -0.14em;
+  background: url("assets/illustrations/illuminated-m.webp") center/contain
+    no-repeat;
+  color: transparent;
+  width: 1.16em;
+  height: 1.38em;
+  font-family: Georgia, serif;
+}
+.letter-body {
+  margin-top: 22px;
+}
+.letter-body .greeting {
+  font-style: italic;
+}
+.corner-top {
+  display: none;
+}
+.letter-body::before,
+.letter-body::after {
+  opacity: 0.17;
+}
+.briar-divider {
+  height: 47px;
+}
+.briar-divider::before {
+  background-image: url("assets/illustrations/cut-rose.webp");
+  transform: rotate(53deg);
+  left: calc(50% - 25px);
+  width: 46px;
+  height: 46px;
+}
+.briar-divider::after,
+.briar-divider:nth-of-type(even)::after {
+  display: none;
+}
+.briar-divider .vine {
+  width: 90px;
+  height: 24px;
+  margin-top: 10px;
+}
+.rose-margin {
+  display: none;
+  pointer-events: none;
+  position: fixed;
+  z-index: 3;
+  right: max(-14px, calc((100vw - 1080px) / 2));
+  bottom: -15px;
+  width: clamp(115px, 21vw, 280px);
+}
+.reading .rose-margin {
+  display: block;
+}
+.rose-margin .stem,
+.rose-margin .leaf {
+  transform-origin: 0 0;
+  animation: branch-air var(--cycle) var(--phase) ease-in-out infinite;
+}
+@keyframes branch-air {
+  0%,
+  100% {
+    transform: rotate(-1.3deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+.paper-petals {
+  opacity: 0.24;
+  contain: strict;
+}
+body.paused *,
+body.paused *::before,
+body.paused *::after {
+  animation-play-state: paused !important;
+}
+@media (max-width: 760px) {
+  .masthead {
+    margin-left: 135px;
+    min-height: 48px;
+    justify-content: flex-end;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .brand svg {
+    width: 20px;
+  }
+  .brand::before,
+  .brand::after {
+    display: none;
+  }
+  #opening {
+    padding: 18px 20px;
+    gap: 0;
+  }
+  .opening-copy {
+    display: contents;
+  }
+  .opening-copy .dateline {
+    grid-row: 1;
+  }
+  .opening-copy h1 {
+    grid-row: 2;
+  }
+  .opening-copy .intro {
+    grid-row: 3;
+    font-size: 17px;
+    max-width: 22em;
+  }
+  .still-life {
+    grid-row: 4;
+    width: min(100%, 420px);
+  }
+  .opening-copy .open-button {
+    grid-row: 5;
+  }
+  #opening-heading em {
+    margin-top: 0;
+  }
+  #letter {
+    padding: 10px 5px;
+  }
+  .stationery {
+    padding-inline: clamp(22px, 5vw, 40px) clamp(34px, 9.2vw, 68px);
+  }
+  .rose-margin {
+    width: clamp(84px, 15vw, 122px);
+    right: -44px;
+    bottom: -7px;
+  }
+  .gate-briars::after {
+    height: 145px;
+    right: -42px;
+    bottom: -25px;
+  }
+  .gate-briars::before {
+    height: 220px;
+    left: -49px;
+    top: -64px;
+  }
+  .dedication {
+    padding-block: 20px;
+  }
+  .dedication .keepsake {
+    width: min(100%, 405px);
+  }
+  #gate-title {
+    max-width: 7em;
+    line-height: 1.08;
+    margin-top: 23px;
+  }
+}
+@media (max-height: 530px) {
+  .dedication .keepsake {
+    max-width: 200px;
+  }
+  .dedication {
+    padding: 16px 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .paper-petals {
+    display: none;
+  }
+}
+body,
+.stationery {
+  background-image: url("assets/illustrations/letter-paper.webp");
+}
+.rose-paper {
+  background:
+    linear-gradient(#dda99944, #e0b5a955),
+    url("assets/illustrations/blotter.webp");
+}
+.address {
+  left: auto;
+  right: 7%;
+  font-size: clamp(14px, 3.4cqw, 22px);
+}
+.reading #letter {
+  animation: page-light 0.8s ease backwards;
+}
+@keyframes page-light {
+  from {
+    opacity: 0;
+  }
+}
+.paper-petals {
+  position: fixed;
+  inset: 0 max(0px, calc((100vw - 780px) / 2));
+  height: 100%;
+  margin: 0;
+  opacity: 0.29;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .rose-margin {
+    width: clamp(98px, 20vw, 145px);
+    right: -34px;
+  }
+  .stationery {
+    padding-right: clamp(49px, 13vw, 78px);
+  }
+  .woven-ribbon {
+    width: 102%;
+    left: -1%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading #letter {
+    animation: none;
+  }
+}
+/* A larger title ornament anchors the letter; the body keeps its own measure. */
+#letter-heading .illuminated {
+  height: 1.74em;
+  width: 1.37em;
+  vertical-align: -0.22em;
+}
+.keepsake .locket {
+  width: 33%;
+  left: 32.96%;
+}
+#gate-title {
+  margin-top: clamp(37px, 6vh, 58px);
+}
+.letter-body .greeting {
+  font-size: clamp(23px, 3.3vw, 31px);
+}
+#letter-heading {
+  line-height: 1.4;
+}
+.letter-head .ink-divider {
+  min-height: 14px;
+}
+.gate-briars::before {
+  transform: rotate(-13deg);
+  left: -4%;
+  top: -3%;
+}
+@media (max-width: 760px) {
+  #gate-title {
+    margin-top: 35px;
+  }
+  .gate-briars::before {
+    width: 117px;
+    height: 209px;
+    left: -29px;
+    top: -38px;
+  }
+  .rose-margin {
+    width: 105px;
+    right: -32px;
+  }
+}
+@media (max-height: 530px) {
+  #gate-title {
+    margin-top: 16px;
+  }
+}
+/* Paint the reading texture once per viewport, independent of manuscript length. */
+body.reading {
+  background: #efe4d3;
+}
+.reading .stationery {
+  background: #fff4e6;
+  box-shadow: none;
+}
+.reading #gift {
+  animation: none;
+}
+.reading .paper-petals {
+  background: url("assets/illustrations/letter-paper.webp");
+  opacity: 0.55;
+  will-change: transform;
+}
+.reading .rose-margin {
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading .stationery {
+    background-image: url("assets/illustrations/letter-paper.webp");
+  }
+}

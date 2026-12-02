@@ -25,6 +25,13 @@
   all("[data-text]").forEach((node) => {
     node.textContent = content[node.dataset.text];
   });
+  const heading = select("#letter-heading");
+  if (heading.textContent.startsWith("M")) {
+    const initial = document.createElement("span");
+    initial.className = "illuminated";
+    initial.textContent = "M";
+    heading.replaceChildren(initial, document.createTextNode(heading.textContent.slice(1)));
+  }
   select("#headline-top").textContent = content.openingHeadline[0];
   select("#headline-script").textContent = content.openingHeadline[1] || "";
   all(".occasion-date").forEach((node) => {
@@ -201,9 +208,14 @@
           node.style.setProperty("--" + key, value),
         );
         layer.append(node);
-        if (kind === "petal" && i < 5) {
+        if (kind === "petal") {
           const watermark = node.cloneNode(false);
-          watermark.style.setProperty("--left", (i + 0.5) * 20 + "%");
+          // Keep the more visible petals in the margins of narrow screens.
+          const margin = i % 3 !== 0;
+          const lane = margin ? (i % 2 ? random(0, 6) : random(94, 99)) : random(15, 85);
+          watermark.style.setProperty("--left", lane + "%");
+          watermark.style.setProperty("--alpha", margin ? "0.68" : "0.14");
+          watermark.style.setProperty("--drift", random(-18, 18) + "px");
           paperPetals.append(watermark);
         }
       }
@@ -371,10 +383,12 @@
     }
     function resumeFade() {
       if (!fadeDuration || fadeElapsed >= fadeDuration || userPaused) return;
-      fadeLastFrame = performance.now();
+      fadeLastFrame = null;
       function advanceFade(now) {
         if (userPaused) return;
-        fadeElapsed += now - fadeLastFrame;
+        // Frame timestamps can precede performance.now() during startup.
+        // Use only successive animation-frame timestamps on this clock.
+        if (fadeLastFrame !== null) fadeElapsed += Math.max(0, now - fadeLastFrame);
         fadeLastFrame = now;
         player.volume = target * Math.min(1, fadeElapsed / fadeDuration);
         if (fadeElapsed < fadeDuration)
@@ -477,9 +491,6 @@
     }
     document.body.classList.add("unsealing");
     vine.classList.add("in-view");
-    gate
-      .querySelectorAll(".garland")
-      .forEach((img) => (img.src = sprayPath + "?entrance#unseal"));
     scatterPetals(select(".keepsake"));
     setTimeout(() => {
       if (stage === "unlocking") gift.hidden = false;
@@ -511,14 +522,7 @@
       button.disabled = true;
     });
     document.body.classList.add("opening-now");
-    if (!motion.matches) {
-      setTimeout(() => {
-        // Keep the opening bloom's image timeline separate from the closing bouquet.
-        if (stage === "opening")
-          select(".spray-right").src = sprayPath + "?scene=opening#unseal";
-      }, 580);
-      setTimeout(scatterPetals, 825);
-    }
+    if (!motion.matches) setTimeout(scatterPetals, 825);
   }
   select("#open-letter").addEventListener("click", openLetter);
   select("#open-envelope").addEventListener("click", openLetter);
