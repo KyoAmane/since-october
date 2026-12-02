@@ -31,11 +31,11 @@
     node.dateTime = content.occasionDate;
     node.textContent = formatDate(content.occasionDate, "2-digit");
   });
-  select("#start-date").dateTime = content.relationshipStart;
-  select("#start-date").textContent = formatDate(
-    content.relationshipStart,
-    "numeric",
-  );
+  const startDate = select("#start-date");
+  if (startDate) {
+    startDate.dateTime = content.relationshipStart;
+    startDate.textContent = formatDate(content.relationshipStart, "numeric");
+  }
 
   function makePhoto(photo) {
     const frame = document.createElement("figure");
