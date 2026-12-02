@@ -270,6 +270,7 @@
     let minimize;
     let initialSeekDone = false;
     let resumeAfterSeek = false;
+    let userPaused = true;
     const title =
       settings.title ||
       settings.src
@@ -293,7 +294,7 @@
 
     player.addEventListener("loadedmetadata", seekToStart);
     player.addEventListener("seeked", () => {
-      if (resumeAfterSeek && !player.paused) {
+      if (resumeAfterSeek && !userPaused) {
         resumeAfterSeek = false;
         player.volume = target;
         reflect(true);
@@ -301,7 +302,7 @@
       }
     });
     player.addEventListener("ended", () => {
-      if (player.paused) return;
+      if (userPaused) return;
       const loopPoint = startTime < player.duration ? startTime : 0;
       if (!loopPoint) {
         player.currentTime = 0;
@@ -326,6 +327,7 @@
     }
     function stop() {
       attempt++;
+      userPaused = true;
       player.pause();
       reflect(false);
     }
@@ -342,6 +344,7 @@
       if (control.disabled || !player.paused) return;
       const request = ++attempt;
       try {
+        userPaused = false;
         if (!initialSeekDone && Number.isFinite(player.duration)) seekToStart();
         if (startTime > 0 && !initialSeekDone) {
           player.volume = 0;
