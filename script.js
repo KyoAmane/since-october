@@ -269,8 +269,15 @@
     let attempt = 0;
     let minimize;
     let initialSeekDone = false;
+    let initialSeekPending = false;
+    let initialSeekSettled = false;
     let resumeAfterSeek = false;
     let userPaused = true;
+    let fadeStarted = false;
+    let fadeElapsed = 0;
+    let fadeLastFrame = 0;
+    let fadeFrame = 0;
+    const fadeDuration = Math.max(0, Number(settings.fadeInMs) || 0);
     const title =
       settings.title ||
       settings.src
@@ -289,14 +296,21 @@
       if (initialSeekDone || !Number.isFinite(player.duration)) return false;
       player.currentTime = Math.min(startTime, player.duration);
       initialSeekDone = true;
-      return player.currentTime !== 0;
+      initialSeekPending = player.currentTime !== 0;
+      initialSeekSettled = !initialSeekPending;
+      return initialSeekPending;
     }
 
     player.addEventListener("loadedmetadata", seekToStart);
     player.addEventListener("seeked", () => {
+      if (initialSeekPending) {
+        initialSeekPending = false;
+        initialSeekSettled = true;
+      }
       if (resumeAfterSeek && !userPaused) {
         resumeAfterSeek = false;
-        player.volume = target;
+        if (!fadeStarted) startFade();
+        else player.volume = target;
         reflect(true);
         player.play().catch(() => {});
       }
@@ -329,7 +343,30 @@
       attempt++;
       userPaused = true;
       player.pause();
+      cancelAnimationFrame(fadeFrame);
       reflect(false);
+    }
+    function startFade() {
+      if (fadeStarted) return;
+      fadeStarted = true;
+      if (!fadeDuration) {
+        player.volume = target;
+        return;
+      }
+      resumeFade();
+    }
+    function resumeFade() {
+      if (!fadeDuration || fadeElapsed >= fadeDuration || userPaused) return;
+      fadeLastFrame = performance.now();
+      function advanceFade(now) {
+        if (userPaused) return;
+        fadeElapsed += now - fadeLastFrame;
+        fadeLastFrame = now;
+        player.volume = target * Math.min(1, fadeElapsed / fadeDuration);
+        if (fadeElapsed < fadeDuration)
+          fadeFrame = requestAnimationFrame(advanceFade);
+      }
+      fadeFrame = requestAnimationFrame(advanceFade);
     }
     function unavailable() {
       stop();
@@ -346,16 +383,20 @@
       try {
         userPaused = false;
         if (!initialSeekDone && Number.isFinite(player.duration)) seekToStart();
-        if (startTime > 0 && !initialSeekDone) {
+        if (startTime > 0 && !initialSeekSettled) {
           player.volume = 0;
           resumeAfterSeek = true;
         } else if (startTime > 0 && player.currentTime < startTime - 0.25) {
           player.currentTime = Math.min(startTime, player.duration);
           player.volume = 0;
           resumeAfterSeek = true;
-        } else player.volume = target;
+        } else if (fadeStarted) {
+          player.volume = target * Math.min(1, fadeElapsed / fadeDuration);
+          resumeFade();
+        } else player.volume = 0;
         await player.play();
         if (request !== attempt) return;
+        if (!fadeStarted && !resumeAfterSeek) startFade();
         if (!resumeAfterSeek) reflect(true);
       } catch (error) {
         if (request !== attempt) return;
