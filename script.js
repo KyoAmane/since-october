@@ -256,6 +256,13 @@
     const control = select("#music");
     const label = select("#music-label");
     const configuredVolume = Number(settings.volume);
+    const configuredStart = Number(settings.startTime);
+    const startTime =
+      settings.startTime !== undefined &&
+      Number.isFinite(configuredStart) &&
+      configuredStart >= 0
+        ? configuredStart
+        : 0;
     const target = Number.isFinite(configuredVolume)
       ? Math.max(0, Math.min(1, configuredVolume))
       : 0.32;
@@ -273,9 +280,25 @@
     control.querySelector("strong").textContent = title;
     control.querySelector("small").textContent = settings.artist || "";
     control.title = description;
-    player.loop = true;
+    player.loop = false;
     player.preload = "none";
     player.src = settings.src;
+
+    function seekToStart() {
+      if (!Number.isFinite(player.duration)) return false;
+      player.currentTime = Math.min(startTime, player.duration);
+      return true;
+    }
+
+    player.addEventListener("loadedmetadata", seekToStart);
+    player.addEventListener("canplay", seekToStart);
+    player.addEventListener("playing", () => {
+      if (player.currentTime < startTime - 1) seekToStart();
+    });
+    player.addEventListener("ended", () => {
+      player.currentTime = startTime < player.duration ? startTime : 0;
+      if (!player.paused) player.play().catch(() => {});
+    });
 
     function reflect(playing) {
       control.setAttribute("aria-pressed", String(playing));
