@@ -29,6 +29,6 @@ window.edition = {
   photos: [],
   closing: "With all my love,",
   signature: "[Your name]",
-  music: { src: "assets/music/The 1975 - About You (Official).mp3", title: "About You", artist: "The 1975", volume: 0.35, fadeInMs: 2500, startTime: 135 },
+  music: { src: "assets/music/The 1975 - About You (Official).mp3", title: "About You", artist: "The 1975", volume: 0.35, startTime: 135 },
   decoration: { petals: 12, hearts: 4, sparkles: 3 }, // Set to 0 to remove an effect.
 };

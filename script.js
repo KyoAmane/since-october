@@ -266,10 +266,10 @@
     const target = Number.isFinite(configuredVolume)
       ? Math.max(0, Math.min(1, configuredVolume))
       : 0.32;
-    let fade = 0;
     let attempt = 0;
     let minimize;
-    const duration = Math.max(0, Number(settings.fadeInMs ?? 1200) || 0);
+    let initialSeekDone = false;
+    let resumeAfterSeek = false;
     const title =
       settings.title ||
       settings.src
@@ -285,19 +285,31 @@
     player.src = settings.src;
 
     function seekToStart() {
-      if (!Number.isFinite(player.duration)) return false;
+      if (initialSeekDone || !Number.isFinite(player.duration)) return false;
       player.currentTime = Math.min(startTime, player.duration);
-      return true;
+      initialSeekDone = true;
+      return player.currentTime !== 0;
     }
 
     player.addEventListener("loadedmetadata", seekToStart);
-    player.addEventListener("canplay", seekToStart);
-    player.addEventListener("playing", () => {
-      if (player.currentTime < startTime - 1) seekToStart();
+    player.addEventListener("seeked", () => {
+      if (resumeAfterSeek && !player.paused) {
+        resumeAfterSeek = false;
+        player.volume = target;
+        reflect(true);
+        player.play().catch(() => {});
+      }
     });
     player.addEventListener("ended", () => {
-      player.currentTime = startTime < player.duration ? startTime : 0;
-      if (!player.paused) player.play().catch(() => {});
+      if (player.paused) return;
+      const loopPoint = startTime < player.duration ? startTime : 0;
+      if (!loopPoint) {
+        player.currentTime = 0;
+        player.play().catch(() => {});
+        return;
+      }
+      resumeAfterSeek = true;
+      player.currentTime = loopPoint;
     });
 
     function reflect(playing) {
@@ -314,7 +326,6 @@
     }
     function stop() {
       attempt++;
-      cancelAnimationFrame(fade);
       player.pause();
       reflect(false);
     }
@@ -331,18 +342,18 @@
       if (control.disabled || !player.paused) return;
       const request = ++attempt;
       try {
-        player.volume = motion.matches || !duration ? target : 0;
+        if (!initialSeekDone && Number.isFinite(player.duration)) seekToStart();
+        if (startTime > 0 && !initialSeekDone) {
+          player.volume = 0;
+          resumeAfterSeek = true;
+        } else if (startTime > 0 && player.currentTime < startTime - 0.25) {
+          player.currentTime = Math.min(startTime, player.duration);
+          player.volume = 0;
+          resumeAfterSeek = true;
+        } else player.volume = target;
         await player.play();
         if (request !== attempt) return;
-        reflect(true);
-        if (motion.matches || !duration) return;
-        const start = performance.now();
-        function tick(now) {
-          const progress = Math.max(0, Math.min(1, (now - start) / duration));
-          player.volume = progress * target;
-          if (progress < 1) fade = requestAnimationFrame(tick);
-        }
-        fade = requestAnimationFrame(tick);
+        if (!resumeAfterSeek) reflect(true);
       } catch (error) {
         if (request !== attempt) return;
         if (error.name === "NotAllowedError" || error.name === "AbortError") {
