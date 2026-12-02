@@ -572,3 +572,69 @@ body.reading {
     background-image: url("assets/illustrations/letter-paper.webp");
   }
 }
+/* Mobile letter margins keep the long manuscript visually framed. */
+.illuminated { color: var(--day-ink); text-shadow: 0 1px 1px #fff4e6; }
+@media (max-width: 760px) {
+  .stationery {
+    position: relative;
+    padding-left: clamp(24px, 6vw, 38px);
+    padding-right: clamp(56px, 15vw, 78px);
+    border-inline: 3px double #c5a77f;
+    box-shadow: inset 5px 0 #f9edda, inset -5px 0 #f9edda;
+  }
+  .letter-head { position: relative; }
+  .letter-head::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -32px;
+    width: 62px;
+    height: 112px;
+    pointer-events: none;
+    opacity: .58;
+    background: url("assets/illustrations/wild-briar.svg") top right/contain no-repeat;
+  }
+  .letter-body { position: relative; }
+  .letter-body::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 4px;
+    left: -30px;
+    width: 38px;
+    height: 164px;
+    pointer-events: none;
+    opacity: .48;
+    background: url("assets/illustrations/wild-briar.svg") top left/contain no-repeat;
+  }
+  .letter-body > p,
+  #paragraphs > p { position: relative; z-index: 1; }
+  .letter-body .greeting { font-size: clamp(24px, 6.3vw, 29px); line-height: 1.4; }
+  #letter-heading { font-size: clamp(36px, 9.5vw, 48px); }
+  #letter-heading .illuminated { width: 1.26em; height: 1.62em; }
+  .briar-divider { width: 100%; height: 58px; margin-block: 1.8em; }
+  .briar-divider::before { width: 52px; height: 52px; left: calc(50% - 26px); }
+  .briar-divider:nth-of-type(odd)::before { transform: rotate(-43deg) scale(.82); }
+  .briar-divider:nth-of-type(even)::before { transform: rotate(53deg) scale(1.06); }
+  .briar-divider::after,
+  .briar-divider:nth-of-type(even)::after {
+    display: block;
+    width: 45px;
+    height: 49px;
+    opacity: .72;
+    background: url("assets/illustrations/wild-briar.svg") center/contain no-repeat;
+  }
+  .briar-divider:nth-of-type(odd)::after { right: 12%; transform: rotate(34deg); }
+  .briar-divider:nth-of-type(even)::after { left: 12%; right: auto; transform: rotate(-32deg) scaleX(-1); }
+  .briar-divider .vine { width: 116px; height: 30px; }
+  .rose-margin {
+    width: clamp(130px, 36vw, 165px);
+    right: -42px;
+    bottom: -4px;
+    opacity: .96;
+  }
+  .paper-petals { opacity: .35; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .reading .paper-petals .petal { filter: drop-shadow(0 1px 1px #8857633d); }
+}

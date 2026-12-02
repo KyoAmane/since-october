@@ -279,6 +279,21 @@
   function setupMusic(settings) {
     if (!settings?.src) return null;
     const player = new Audio();
+    let audioContext = null;
+    let gainNode = null;
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) {
+        audioContext = new AudioContextClass();
+        gainNode = audioContext.createGain();
+        gainNode.gain.value = 0;
+        audioContext.createMediaElementSource(player).connect(gainNode);
+        gainNode.connect(audioContext.destination);
+      }
+    } catch {
+      audioContext = null;
+      gainNode = null;
+    }
     const control = select("#music");
     const label = select("#music-label");
     const configuredVolume = Number(settings.volume);
@@ -315,8 +330,18 @@
     control.querySelector("small").textContent = settings.artist || "";
     control.title = description;
     player.loop = false;
-    player.preload = "none";
+    player.preload = "metadata";
     player.src = settings.src;
+    player.volume = gainNode ? 1 : 0;
+
+    function setPlaybackVolume(value) {
+      const volume = Math.max(0, Math.min(1, value));
+      if (gainNode && audioContext) {
+        gainNode.gain.setValueAtTime(volume, audioContext.currentTime);
+      } else {
+        player.volume = volume;
+      }
+    }
 
     function seekToStart() {
       if (initialSeekDone || !Number.isFinite(player.duration)) return false;
@@ -335,10 +360,23 @@
       }
       if (resumeAfterSeek && !userPaused) {
         resumeAfterSeek = false;
-        if (!fadeStarted) startFade();
-        else player.volume = target;
-        reflect(true);
-        player.play().catch(() => {});
+        const resumeContext = audioContext?.state === "suspended"
+          ? audioContext.resume()
+          : Promise.resolve();
+        const continuePlayback = player.paused ? player.play() : Promise.resolve();
+        Promise.all([resumeContext, continuePlayback]).then(
+          () => {
+            if (userPaused) return;
+            if (!fadeStarted) startFade();
+            else setPlaybackVolume(target);
+            reflect(true);
+          },
+          () => {
+            reflect(false);
+            select("#announcement").textContent =
+              "Tap Play music to resume the soundtrack.";
+          },
+        );
       }
     });
     player.addEventListener("ended", () => {
@@ -376,7 +414,7 @@
       if (fadeStarted) return;
       fadeStarted = true;
       if (!fadeDuration) {
-        player.volume = target;
+        setPlaybackVolume(target);
         return;
       }
       resumeFade();
@@ -390,7 +428,7 @@
         // Use only successive animation-frame timestamps on this clock.
         if (fadeLastFrame !== null) fadeElapsed += Math.max(0, now - fadeLastFrame);
         fadeLastFrame = now;
-        player.volume = target * Math.min(1, fadeElapsed / fadeDuration);
+        setPlaybackVolume(target * Math.min(1, fadeElapsed / fadeDuration));
         if (fadeElapsed < fadeDuration)
           fadeFrame = requestAnimationFrame(advanceFade);
       }
@@ -410,19 +448,24 @@
       const request = ++attempt;
       try {
         userPaused = false;
+        const resumeContext = audioContext?.state === "suspended"
+          ? audioContext.resume()
+          : Promise.resolve();
         if (!initialSeekDone && Number.isFinite(player.duration)) seekToStart();
         if (startTime > 0 && !initialSeekSettled) {
-          player.volume = 0;
+          setPlaybackVolume(0);
           resumeAfterSeek = true;
         } else if (startTime > 0 && player.currentTime < startTime - 0.25) {
           player.currentTime = Math.min(startTime, player.duration);
-          player.volume = 0;
+          setPlaybackVolume(0);
           resumeAfterSeek = true;
         } else if (fadeStarted) {
-          player.volume = target * Math.min(1, fadeElapsed / fadeDuration);
+          setPlaybackVolume(target * Math.min(1, fadeElapsed / fadeDuration));
           resumeFade();
-        } else player.volume = 0;
-        await player.play();
+        } else setPlaybackVolume(0);
+        // Call play and resume synchronously within the user's tap.
+        const playback = player.play();
+        await Promise.all([resumeContext, playback]);
         if (request !== attempt) return;
         if (!fadeStarted && !resumeAfterSeek) startFade();
         if (!resumeAfterSeek) reflect(true);
@@ -431,13 +474,30 @@
         if (error.name === "NotAllowedError" || error.name === "AbortError") {
           reflect(false);
           select("#announcement").textContent =
-            "Use Play music to start the soundtrack.";
-        } else unavailable();
+            "Tap Play music to start the soundtrack.";
+        } else {
+          reflect(false);
+          select("#announcement").textContent =
+            "Playback could not start. Tap Play music to try again.";
+        }
       }
     }
     control.addEventListener("click", () => {
       if (player.paused) play();
-      else stop();
+      else if (audioContext?.state === "suspended") {
+        audioContext.resume().then(
+          () => {
+            if (!fadeStarted) startFade();
+            else resumeFade();
+            reflect(true);
+          },
+          () => {
+            reflect(false);
+            select("#announcement").textContent =
+              "Tap Play music again to resume the soundtrack.";
+          },
+        );
+      } else stop();
     });
     return () => {
       control.hidden = false;
